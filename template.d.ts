@@ -13,5 +13,7 @@ declare namespace VM {
 
 	export namespace Flags {
 		export var Executable : boolean;
+
+		export var Stdout : boolean;
 	}
 }
