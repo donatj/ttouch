@@ -62,6 +62,7 @@ ttouch [flags] <file>...
 Flags:
 - `-f` - Overwrite if file exists
 - `-e` - Make executable
+- `-c` - Write the generated content to stdout instead of creating a file
 
 Examples:
 
@@ -78,6 +79,26 @@ ttouch -e deploy.py
 # Overwrite existing file
 ttouch -f existing-script.sh
 ```
+
+### Standard Output
+
+`-c` writes the generated content to stdout instead of creating a file. The
+target file is never read or written, so it works even if the file already
+exists, and nothing is left behind on disk.
+
+```bash
+# Preview what would be generated, without creating anything
+ttouch -c script.sh
+
+# Pipe the output somewhere else
+ttouch -c script.sh | pbcopy
+
+# Diff against an existing file
+ttouch -c main.go | diff - main.go
+```
+
+`-c` accepts a single `<file>`; passing multiple files is an error, since their
+output would be concatenated with no way to tell them apart.
 
 ## Templates
 
@@ -137,6 +158,7 @@ Templates access file information via `VM`:
   "Flags": {                         // CLI flags
     "Executable": false,
     "Overwrite": true,
+    "Stdout": false,
     "Files": ["script.sh"]
   }
 }
